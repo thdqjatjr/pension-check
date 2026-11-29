@@ -121,26 +121,25 @@ footer b{color:var(--ink);font-size:12px}
       <div class="big" id="diff">약 0원 <small>차이</small></div>
       <div class="bars">
         <div class="bar-row"><div class="lab"><span id="nowLab">지금 방식 (연 2%)</span><b id="nowVal">-</b></div><div class="track"><div class="fill" id="nowBar" style="background:var(--sky)"></div></div></div>
-        <div class="bar-row"><div class="lab"><span>운용을 바꾸면 (연 5%)</span><b id="tgtVal" style="color:var(--navy)">-</b></div><div class="track"><div class="fill" id="tgtBar" style="background:var(--navy)"></div></div></div>
+        <div class="bar-row"><div class="lab"><span>운용을 바꾸면 (연 10%)</span><b id="tgtVal" style="color:var(--navy)">-</b></div><div class="track"><div class="fill" id="tgtBar" style="background:var(--navy)"></div></div></div>
       </div>
       <p class="note">※ 연봉의 1/12을 매년 DC로 적립하고 60세까지 운용한다고 가정한 단순 예시입니다(현재 적립금·임금상승 미반영). 실제 수익률을 보장하지 않으며, 투자 결과에 따라 원금 손실이 발생할 수 있습니다.</p>
 
       <div class="box">
-        <h3>이 차이를 줄이는 방법,<br>도시락 드시면서 30분이면 됩니다</h3>
+        <h3>이 차이를 줄이는 방법,<br>도시락 드시면서 1시간이면 됩니다</h3>
         <p>귀사는 이미 한국투자증권이 퇴직연금(DC) 사업자로 등록된 회사입니다. 회사 절차 없이, 개인 선택만으로 바로 시작할 수 있습니다.</p>
       </div>
 
       <div class="h2">광화문PB센터 점심 세미나 · 평일 상시 운영</div>
       <div class="timeline">
-        <div class="tl"><div class="t">12:00</div><div class="d"><b>도착 · 도시락</b><span>센터 세미나실 (귀사에서 도보 ○분)</span></div></div>
-        <div class="tl"><div class="t">12:10</div><div class="d"><b>30분 세미나</b><span>내 적립금 점검법 · IRP·연금저축 절세 · 수령 방법</span></div></div>
-        <div class="tl"><div class="t">12:40</div><div class="d"><b>1:1 적립금 점검</b><span>희망하시는 분만, 내 계좌 바로 확인</span></div></div>
-        <div class="tl"><div class="t">13:00</div><div class="d"><b>사무실 복귀</b><span>점심시간 안에 끝납니다</span></div></div>
+        <div class="tl"><div class="t">도착</div><div class="d"><b>광화문PB센터 세미나실 · 도시락</b><span>귀사에서 도보 5분 · 평일 11:30~13:30 사이 편한 시간</span></div></div>
+        <div class="tl"><div class="t">1시간</div><div class="d"><b>퇴직연금 세미나</b><span>내 적립금 점검법 · 요즘 시황과 연금 포트폴리오 · 절세 · 수령 방법</span></div></div>
+        <div class="tl"><div class="t">복귀</div><div class="d"><b>사무실 복귀</b><span>점심시간 안에 끝납니다</span></div></div>
       </div>
 
       <div class="h2">세미나 이후에도 챙겨 드립니다</div>
       <div class="care">
-        <div><b>분기마다 적립금 점검</b> — 수익률과 자산배분을 확인해 결과를 알려 드립니다</div>
+        <div><b>정기 포트폴리오 리밸런싱 제안</b> — 수익률과 자산배분을 살펴 바꿀 점을 알려 드립니다</div>
         <div><b>시장이 크게 움직일 때 먼저 연락</b> — 내 연금에 미치는 영향을 정리해 드립니다</div>
         <div><b>담당 PB 1명이 계속</b> — 퇴직연금부터 IRP·연금저축까지 한 사람이 관리합니다</div>
       </div>
@@ -193,7 +192,7 @@ footer b{color:var(--ink);font-size:12px}
 const ENDPOINT = "";
 
 const RATE = {safe: 0.02, mixed: 0.035, unknown: 0.02};
-const TARGET = 0.05, RETIRE = 60;
+const TARGET = 0.10, RETIRE = 60;
 const LABEL = {safe: "예금·원리금보장 위주", mixed: "펀드와 섞어서", unknown: "잘 모르겠다"};
 const state = {interest: []};
 
@@ -267,7 +266,7 @@ document.getElementById("f").addEventListener("submit", async e => {
     "희망요일": state.session,
     "관심": state.interest.join(", "),
     "나이": state.age, "연봉(만원)": state.salary, "운용방식": LABEL[state.method],
-    "현재방식(만원)": result.now, "5%가정(만원)": result.tgt, "차이(만원)": result.diff
+    "현재방식(만원)": result.now, "10%가정(만원)": result.tgt, "차이(만원)": result.diff
   };
   const btn = document.getElementById("submit"); btn.disabled = true; btn.textContent = "신청 중…";
   if (ENDPOINT) {
