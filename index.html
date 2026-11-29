@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30초 퇴직연금 진단</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 발표 데모용 시안 — 광화문PB센터 점심 세미나 연계 퇴직연금 진단 */
+:root{
+  --navy:#0A4774; --blue:#1F72B1; --sky:#7096B8; --gold:#8B6A3C;
+  --ink:#262626; --grey:#595959; --rule:#D5DCE4; --tint:#EDF2F7; --card:#F5F8FB; --bg:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR","맑은 고딕",sans-serif;color:var(--ink);background:#E9EEF3;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;overflow:hidden}
+.demo{background:#262626;color:#fff;font-size:11px;text-align:center;padding:6px 16px;letter-spacing:.02em}
+header{position:relative;padding:22px 20px 26px}
+header::after{content:"";position:absolute;top:0;right:0;width:46%;height:110px;background:var(--sky);clip-path:polygon(0 0,100% 0,100% 100%)}
+.brand{font-weight:700;font-size:14px;color:var(--navy);position:relative;z-index:1}
+.brand span{color:var(--grey);font-weight:500}
+.eyebrow{margin-top:26px;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.12em}
+h1{margin-top:8px;font-size:27px;line-height:1.3;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.sub{margin-top:10px;font-size:14px;color:var(--grey);line-height:1.6}
+section{padding:0 20px 26px}
+.step{display:none;animation:fade .35s ease}
+.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{margin-top:22px}
+.q-label{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;gap:8px;align-items:baseline}
+.q-label b{color:var(--sky);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--sky)}
+.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.btn{display:block;width:100%;margin-top:26px;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:700;font-family:inherit;background:var(--navy);color:#fff;cursor:pointer}
+.btn:disabled{background:#B8C4D0;cursor:default}
+.btn.gold{background:var(--gold)}
+.progress{height:4px;background:var(--tint);border-radius:2px;margin-top:4px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+/* 결과 */
+.result-head{margin-top:6px;font-size:14px;color:var(--grey)}
+.big{margin-top:6px;font-size:30px;font-weight:900;color:var(--gold);letter-spacing:-.02em}
+.big small{font-size:16px;color:var(--ink);font-weight:700}
+.bars{margin-top:22px;display:grid;gap:14px}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.bar-row .lab b{font-size:15px}
+.track{height:22px;background:var(--tint);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.note{margin-top:14px;font-size:11px;color:var(--grey);line-height:1.6}
+.box{margin-top:22px;background:var(--tint);border-left:4px solid var(--navy);padding:16px;border-radius:0 8px 8px 0}
+.box h3{font-size:15px;color:var(--navy);line-height:1.5}
+.box p{margin-top:6px;font-size:13px;line-height:1.6;color:var(--ink)}
+.h2{margin-top:30px;font-size:17px;font-weight:900;color:var(--ink);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.timeline{margin-top:12px;display:grid;gap:0}
+.tl{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.tl .t{font-weight:900;color:var(--sky);font-size:15px}
+.tl .d b{display:block;font-size:14px;color:var(--navy)}
+.tl .d span{font-size:12.5px;color:var(--grey)}
+.care{margin-top:12px;display:grid;gap:8px}
+.care div{background:var(--card);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.55}
+.care b{color:var(--navy)}
+form .f{margin-top:16px}
+form label.t{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--rule);border-radius:10px;padding:13px 14px;font-size:15px;font-family:inherit}
+input:focus{outline:none;border-color:var(--navy)}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--grey);line-height:1.5;margin-top:16px}
+.agree input{margin-top:3px;width:16px;height:16px;accent-color:var(--navy)}
+.done{text-align:center;padding-top:30px}
+.done .check{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;font-size:32px;line-height:64px;margin:0 auto}
+.done h2{margin-top:18px;font-size:22px;color:var(--navy)}
+.done p{margin-top:10px;font-size:14px;color:var(--grey);line-height:1.7}
+footer{background:#F2F2F2;padding:18px 20px 28px;font-size:10.5px;color:var(--grey);line-height:1.65}
+footer b{color:var(--ink);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo">인턴 기획 시안 · 발표 데모용 페이지입니다</div>
+  <header>
+    <div class="brand">한국투자증권 <span>광화문PB센터</span></div>
+    <div class="eyebrow">30초 퇴직연금 진단</div>
+    <h1 id="h1">내 퇴직연금,<br>은퇴할 때 얼마가 될까요?</h1>
+    <p class="sub" id="sub">질문 3개에 답하면, 지금 방식 그대로 둘 때와<br>운용을 바꿨을 때의 차이를 바로 보여 드립니다.</p>
+  </header>
+
+  <section>
+    <!-- STEP 1: 질문 -->
+    <div class="step on" id="s1">
+      <div class="progress"><i id="prog"></i></div>
+      <div class="q">
+        <div class="q-label"><b>Q1</b>나이대가 어떻게 되세요?</div>
+        <div class="chips" data-k="age">
+          <button class="chip" data-v="28">20대 후반</button><button class="chip" data-v="32">30대 초반</button>
+          <button class="chip" data-v="37">30대 후반</button><button class="chip" data-v="42">40대 초반</button>
+          <button class="chip" data-v="47">40대 후반</button><button class="chip" data-v="53">50대</button>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-label"><b>Q2</b>연봉은 대략 어느 정도세요?</div>
+        <div class="chips" data-k="salary">
+          <button class="chip" data-v="3500">4천만원 이하</button><button class="chip" data-v="5000">4~6천만원</button>
+          <button class="chip" data-v="7000">6~8천만원</button><button class="chip" data-v="9500">8천만원 이상</button>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-label"><b>Q3</b>지금 퇴직연금(DC)은 어떻게 굴리고 계세요?</div>
+        <div class="chips" data-k="method">
+          <button class="chip" data-v="safe">예금·원리금보장 위주</button>
+          <button class="chip" data-v="mixed">펀드와 섞어서</button>
+          <button class="chip" data-v="unknown">잘 모르겠다</button>
+        </div>
+      </div>
+      <button class="btn" id="go" disabled>결과 보기</button>
+    </div>
+
+    <!-- STEP 2: 결과 + 세미나 + 신청 -->
+    <div class="step" id="s2">
+      <div class="result-head">60세 은퇴 시점, 운용 방식에 따른 차이</div>
+      <div class="big" id="diff">약 0원 <small>차이</small></div>
+      <div class="bars">
+        <div class="bar-row"><div class="lab"><span id="nowLab">지금 방식 (연 2%)</span><b id="nowVal">-</b></div><div class="track"><div class="fill" id="nowBar" style="background:var(--sky)"></div></div></div>
+        <div class="bar-row"><div class="lab"><span>운용을 바꾸면 (연 5%)</span><b id="tgtVal" style="color:var(--navy)">-</b></div><div class="track"><div class="fill" id="tgtBar" style="background:var(--navy)"></div></div></div>
+      </div>
+      <p class="note">※ 연봉의 1/12을 매년 DC로 적립하고 60세까지 운용한다고 가정한 단순 예시입니다(현재 적립금·임금상승 미반영). 실제 수익률을 보장하지 않으며, 투자 결과에 따라 원금 손실이 발생할 수 있습니다.</p>
+
+      <div class="box">
+        <h3>이 차이를 줄이는 방법,<br>도시락 드시면서 30분이면 됩니다</h3>
+        <p>귀사는 이미 한국투자증권이 퇴직연금(DC) 사업자로 등록된 회사입니다. 회사 절차 없이, 개인 선택만으로 바로 시작할 수 있습니다.</p>
+      </div>
+
+      <div class="h2">광화문PB센터 점심 세미나 · 평일 상시 운영</div>
+      <div class="timeline">
+        <div class="tl"><div class="t">12:00</div><div class="d"><b>도착 · 도시락</b><span>센터 세미나실 (귀사에서 도보 ○분)</span></div></div>
+        <div class="tl"><div class="t">12:10</div><div class="d"><b>30분 세미나</b><span>내 적립금 점검법 · IRP·연금저축 절세 · 수령 방법</span></div></div>
+        <div class="tl"><div class="t">12:40</div><div class="d"><b>1:1 적립금 점검</b><span>희망하시는 분만, 내 계좌 바로 확인</span></div></div>
+        <div class="tl"><div class="t">13:00</div><div class="d"><b>사무실 복귀</b><span>점심시간 안에 끝납니다</span></div></div>
+      </div>
+
+      <div class="h2">세미나 이후에도 챙겨 드립니다</div>
+      <div class="care">
+        <div><b>분기마다 적립금 점검</b> — 수익률과 자산배분을 확인해 결과를 알려 드립니다</div>
+        <div><b>시장이 크게 움직일 때 먼저 연락</b> — 내 연금에 미치는 영향을 정리해 드립니다</div>
+        <div><b>담당 PB 1명이 계속</b> — 퇴직연금부터 IRP·연금저축까지 한 사람이 관리합니다</div>
+      </div>
+
+      <div class="h2">세미나 신청</div>
+      <form id="f">
+        <div class="f"><label class="t">편한 요일 (평일 점심 상시 운영)</label>
+          <div class="chips" data-k="session">
+            <button type="button" class="chip" data-v="월요일">월</button>
+            <button type="button" class="chip" data-v="화요일">화</button>
+            <button type="button" class="chip" data-v="수요일">수</button>
+            <button type="button" class="chip" data-v="목요일">목</button>
+            <button type="button" class="chip" data-v="금요일">금</button>
+          </div></div>
+        <div class="f"><label class="t">가장 궁금한 것 (여러 개 선택)</label>
+          <div class="chips multi" data-k="interest">
+            <button type="button" class="chip" data-v="수익률 점검">수익률 점검</button>
+            <button type="button" class="chip" data-v="절세">절세 (IRP·연금저축)</button>
+            <button type="button" class="chip" data-v="수령 방법">퇴직금 수령 방법</button>
+            <button type="button" class="chip" data-v="상품 추천">어떤 상품에 넣을지</button>
+          </div></div>
+        <div class="f"><label class="t" for="nm">이름</label><input type="text" id="nm" autocomplete="name" required></div>
+        <div class="f"><label class="t" for="co">회사 · 부서</label><input type="text" id="co" required></div>
+        <div class="f"><label class="t" for="ph">연락처</label><input type="tel" id="ph" placeholder="010-0000-0000" autocomplete="tel" required></div>
+        <label class="agree"><input type="checkbox" id="ag" required>세미나 안내와 상담을 위해 이름·회사·연락처·진단 결과를 수집하고 이용하는 데 동의합니다. (보유 기간: 세미나 종료 후 ○개월)</label>
+        <button class="btn gold" id="submit" type="submit" disabled>세미나 신청하기</button>
+      </form>
+    </div>
+
+    <!-- STEP 3: 완료 -->
+    <div class="step" id="s3">
+      <div class="done">
+        <div class="check">✓</div>
+        <h2>신청이 완료되었습니다</h2>
+        <p id="doneMsg">담당 PB가 하루 안에 확인 연락을 드립니다.<br>세미나 날 도시락 준비해 두겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>한국투자증권 광화문PB센터</b> · 담당 ○○○ PB · 02-○○○○-○○○○<br>
+    ※ 투자자는 금융투자상품에 대하여 충분한 설명을 받을 권리가 있으며, 투자 전 상품설명서와 약관을 반드시 읽어 보시기 바랍니다.
+    퇴직연금 운용상품은 원금 손실이 발생할 수 있고, 예금자보호 여부는 상품별로 다릅니다. 세제 혜택은 개인 상황과 세법 개정에 따라 달라질 수 있습니다.<br>
+    ※ 본 페이지는 인턴 기획 시안으로, 준법감시 심의를 거치지 않았습니다.
+  </footer>
+</div>
+
+<script>
+// 구글 시트 연결: Apps Script 웹앱 URL을 넣으면 신청이 시트에 쌓인다. 비워 두면 화면만 진행된다.
+const ENDPOINT = "";
+
+const RATE = {safe: 0.02, mixed: 0.035, unknown: 0.02};
+const TARGET = 0.05, RETIRE = 60;
+const LABEL = {safe: "예금·원리금보장 위주", mixed: "펀드와 섞어서", unknown: "잘 모르겠다"};
+const state = {interest: []};
+
+document.querySelectorAll(".chips").forEach(group => {
+  const k = group.dataset.k, multi = group.classList.contains("multi");
+  group.addEventListener("click", e => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    if (multi) {
+      c.classList.toggle("sel");
+      state[k] = [...group.querySelectorAll(".sel")].map(x => x.dataset.v);
+    } else {
+      group.querySelectorAll(".chip").forEach(x => x.classList.remove("sel"));
+      c.classList.add("sel"); state[k] = c.dataset.v;
+    }
+    refresh();
+  });
+});
+
+function refresh() {
+  const n = ["age", "salary", "method"].filter(k => state[k]).length;
+  document.getElementById("prog").style.width = (n / 3 * 100) + "%";
+  document.getElementById("go").disabled = n < 3;
+  const f = document.getElementById("f");
+  document.getElementById("submit").disabled = !(state.session && f.checkValidity());
+}
+document.getElementById("f").addEventListener("input", refresh);
+
+function fv(rate, years, yearly) {               // 매년 말 적립, 연복리 (단위: 만원)
+  return yearly * ((Math.pow(1 + rate, years) - 1) / rate);
+}
+function won(man) {                              // 만원 → "1억 6,000만원"
+  man = Math.round(man / 100) * 100;
+  const eok = Math.floor(man / 10000), rest = man % 10000;
+  if (eok && rest) return `${eok}억 ${rest.toLocaleString()}만원`;
+  if (eok) return `${eok}억원`;
+  return `${rest.toLocaleString()}만원`;
+}
+
+let result = {};
+document.getElementById("go").addEventListener("click", () => {
+  const age = +state.age, yearly = +state.salary / 12, years = Math.max(RETIRE - age, 1);
+  const r = RATE[state.method];
+  const now = fv(r, years, yearly), tgt = fv(TARGET, years, yearly), diff = tgt - now;
+  result = {now: Math.round(now), tgt: Math.round(tgt), diff: Math.round(diff), years};
+  document.getElementById("nowLab").textContent = `지금 방식 (연 ${(r * 100).toFixed(1).replace(".0", "")}%)`;
+  document.getElementById("nowVal").textContent = "약 " + won(now);
+  document.getElementById("tgtVal").textContent = "약 " + won(tgt);
+  document.getElementById("diff").innerHTML = "약 " + won(diff) + " <small>차이</small>";
+  document.getElementById("h1").innerHTML = `${years}년 뒤, 운용 방식 하나로<br>약 ${won(diff)}이 달라집니다`;
+  document.getElementById("sub").textContent = "같은 회사, 같은 월급이어도 어떻게 굴리느냐에 따라 은퇴 자산이 달라집니다.";
+  show("s2");
+  requestAnimationFrame(() => setTimeout(() => {
+    document.getElementById("nowBar").style.width = (now / tgt * 100) + "%";
+    document.getElementById("tgtBar").style.width = "100%";
+  }, 80));
+});
+
+function show(id) {
+  document.querySelectorAll(".step").forEach(s => s.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const row = {
+    "신청시각": new Date().toLocaleString("ko-KR"),
+    "이름": document.getElementById("nm").value.trim(),
+    "회사·부서": document.getElementById("co").value.trim(),
+    "연락처": document.getElementById("ph").value.trim(),
+    "희망요일": state.session,
+    "관심": state.interest.join(", "),
+    "나이": state.age, "연봉(만원)": state.salary, "운용방식": LABEL[state.method],
+    "현재방식(만원)": result.now, "5%가정(만원)": result.tgt, "차이(만원)": result.diff
+  };
+  const btn = document.getElementById("submit"); btn.disabled = true; btn.textContent = "신청 중…";
+  if (ENDPOINT) {
+    try {
+      await fetch(ENDPOINT, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(row)});
+    } catch (err) { /* 데모: 네트워크 실패해도 완료 화면은 보여 준다 */ }
+  }
+  document.getElementById("doneMsg").innerHTML =
+    `${row["이름"]}님, 담당 PB가 하루 안에 연락드려<br>${row["희망요일"]} 중 편한 날짜를 잡아 드리겠습니다.<br>도시락 준비해 두겠습니다.`;
+  show("s3");
+});
+</script>
+</body>
+</html>
