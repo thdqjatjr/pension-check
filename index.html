@@ -146,14 +146,6 @@ footer b{color:var(--ink);font-size:12px}
 
       <div class="h2">세미나 신청</div>
       <form id="f">
-        <div class="f"><label class="t">편한 요일 (평일 점심 상시 운영)</label>
-          <div class="chips" data-k="session">
-            <button type="button" class="chip" data-v="월요일">월</button>
-            <button type="button" class="chip" data-v="화요일">화</button>
-            <button type="button" class="chip" data-v="수요일">수</button>
-            <button type="button" class="chip" data-v="목요일">목</button>
-            <button type="button" class="chip" data-v="금요일">금</button>
-          </div></div>
         <div class="f"><label class="t">가장 궁금한 것 (여러 개 선택)</label>
           <div class="chips multi" data-k="interest">
             <button type="button" class="chip" data-v="수익률 점검">수익률 점검</button>
@@ -216,7 +208,7 @@ function refresh() {
   document.getElementById("prog").style.width = (n / 3 * 100) + "%";
   document.getElementById("go").disabled = n < 3;
   const f = document.getElementById("f");
-  document.getElementById("submit").disabled = !(state.session && f.checkValidity());
+  document.getElementById("submit").disabled = !f.checkValidity();
 }
 document.getElementById("f").addEventListener("input", refresh);
 
@@ -263,7 +255,6 @@ document.getElementById("f").addEventListener("submit", async e => {
     "이름": document.getElementById("nm").value.trim(),
     "회사·부서": document.getElementById("co").value.trim(),
     "연락처": document.getElementById("ph").value.trim(),
-    "희망요일": state.session,
     "관심": state.interest.join(", "),
     "나이": state.age, "연봉(만원)": state.salary, "운용방식": LABEL[state.method],
     "현재방식(만원)": result.now, "10%가정(만원)": result.tgt, "차이(만원)": result.diff
@@ -275,7 +266,7 @@ document.getElementById("f").addEventListener("submit", async e => {
     } catch (err) { /* 데모: 네트워크 실패해도 완료 화면은 보여 준다 */ }
   }
   document.getElementById("doneMsg").innerHTML =
-    `${row["이름"]}님, 담당 PB가 하루 안에 연락드려<br>${row["희망요일"]} 중 편한 날짜를 잡아 드리겠습니다.<br>도시락 준비해 두겠습니다.`;
+    `${row["이름"]}님, 담당 PB가 하루 안에 연락드려<br>편한 날짜를 잡아 드리겠습니다.<br>도시락 준비해 두겠습니다.`;
   show("s3");
 });
 </script>
