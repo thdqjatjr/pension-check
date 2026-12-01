@@ -120,10 +120,10 @@ footer b{color:var(--ink);font-size:12px}
       <div class="result-head">60세 은퇴 시점, 운용 방식에 따른 차이</div>
       <div class="big" id="diff">약 0원 <small>차이</small></div>
       <div class="bars">
-        <div class="bar-row"><div class="lab"><span id="nowLab">지금 방식 (연 2%)</span><b id="nowVal">-</b></div><div class="track"><div class="fill" id="nowBar" style="background:var(--sky)"></div></div></div>
+        <div class="bar-row"><div class="lab"><span id="nowLab">지금 방식 (연 3%)</span><b id="nowVal">-</b></div><div class="track"><div class="fill" id="nowBar" style="background:var(--sky)"></div></div></div>
         <div class="bar-row"><div class="lab"><span>운용을 바꾸면 (연 10%)</span><b id="tgtVal" style="color:var(--navy)">-</b></div><div class="track"><div class="fill" id="tgtBar" style="background:var(--navy)"></div></div></div>
       </div>
-      <p class="note">※ 연봉의 1/12을 매년 DC로 적립하고 60세까지 운용한다고 가정한 단순 예시입니다(현재 적립금·임금상승 미반영). 실제 수익률을 보장하지 않으며, 투자 결과에 따라 원금 손실이 발생할 수 있습니다.</p>
+      <p class="note">※ 연봉의 1/12을 매년 DC로 적립하고 60세까지 운용한다고 가정한 단순 예시입니다(현재 적립금·임금상승 미반영). 예금형 3%는 2025년 원리금보장형 수익률(3.09%, 「2025 퇴직연금 투자 백서」) 기준이며, 혼합 5%·운용 변경 10%는 가정입니다. 실제 수익률을 보장하지 않으며, 투자 결과에 따라 원금 손실이 발생할 수 있습니다.</p>
 
       <div class="box">
         <h3>이 차이를 줄이는 방법,<br>도시락 드시면서 1시간이면 됩니다</h3>
@@ -183,7 +183,7 @@ footer b{color:var(--ink);font-size:12px}
 // 구글 시트 연결: Apps Script 웹앱 URL을 넣으면 신청이 시트에 쌓인다. 비워 두면 화면만 진행된다.
 const ENDPOINT = "";
 
-const RATE = {safe: 0.02, mixed: 0.035, unknown: 0.02};
+const RATE = {safe: 0.03, mixed: 0.05, unknown: 0.03};
 const TARGET = 0.10, RETIRE = 60;
 const LABEL = {safe: "예금·원리금보장 위주", mixed: "펀드와 섞어서", unknown: "잘 모르겠다"};
 const state = {interest: []};
